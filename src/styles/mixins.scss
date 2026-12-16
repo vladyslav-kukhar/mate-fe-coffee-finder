@@ -1,0 +1,168 @@
+@use "tokens" as *;
+
+@mixin on-tablet {
+  @media (min-width: $bp-tablet) {
+    @content;
+  }
+}
+
+@mixin on-desktop {
+  @media (min-width: $bp-desktop) {
+    @content;
+  }
+}
+
+@mixin on-desktop-l {
+  @media (min-width: $bp-desktop-l) {
+    @content;
+  }
+}
+
+@mixin container {
+  width: 100%;
+  max-width: $container-width;
+  margin-inline: auto;
+  padding-inline: 16px;
+
+  @include on-tablet {
+    padding-inline: 32px;
+  }
+
+  @include on-desktop {
+    padding-inline: 40px;
+  }
+
+  @include on-desktop-l {
+    padding-inline: 120px;
+  }
+}
+
+// -----Text Mixins-----
+// HEADINGS
+@mixin text-display {
+  font-family: $font-headings;
+  font-weight: 600;
+  font-size: 32px;
+  line-height: 106%;
+  letter-spacing: -0.01em;
+  color: $espresso-text;
+}
+
+@mixin text-h1 {
+  font-family: $font-headings;
+  font-weight: 600;
+  font-size: 27px;
+  line-height: 115%;
+  letter-spacing: -0.01em;
+  color: $espresso-text;
+}
+
+@mixin text-h2 {
+  font-family: $font-headings;
+  font-weight: 600;
+  font-size: 21px;
+  line-height: 124%;
+  letter-spacing: -0.01em;
+  color: $espresso-text;
+}
+
+@mixin text-h3 {
+  font-family: $font-main;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 138%;
+  color: $espresso-text;
+}
+
+@mixin text-desktop-hero {
+  font-family: $font-headings;
+  font-weight: 600;
+  font-size: 68px;
+  line-height: 100%;
+  letter-spacing: -0.03em;
+  color: $espresso-text;
+}
+
+@mixin text-desktop-h1 {
+  font-family: $font-headings;
+  font-weight: 600;
+  font-size: 46px;
+  line-height: 109%;
+  letter-spacing: -0.02em;
+  color: $espresso-text;
+}
+
+@mixin text-desktop-h2 {
+  font-family: $font-headings;
+  font-weight: 600;
+  font-size: 32px;
+  line-height: 113%;
+  letter-spacing: -0.01em;
+  color: $espresso-text;
+}
+
+@mixin text-desktop-lead {
+  font-family: $font-main;
+  font-weight: 400;
+  font-size: 19px;
+  line-height: 147%;
+  color: $espresso-text;
+}
+
+// Body & UI
+@mixin text-body {
+  font-family: $font-main;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 147%;
+  color: $espresso-text;
+}
+
+@mixin text-body-medium {
+  font-family: $font-main;
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 147%;
+  color: $espresso-text;
+}
+
+@mixin text-button {
+  font-family: $font-main;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 133%;
+  letter-spacing: 0.01em;
+  color: $espresso-text;
+}
+@mixin text-caption {
+  font-family: $font-main;
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 138%;
+  color: $espresso-text;
+}
+@mixin text-caption-medium {
+  font-family: $font-main;
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 138%;
+  color: $espresso-text;
+}
+
+@mixin text-small {
+  font-family: $font-main;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 133%;
+  letter-spacing: 0.01em;
+  color: $espresso-text;
+}
+
+@mixin text-small-bold {
+  font-family: $font-main;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 133%;
+  letter-spacing: 0.02em;
+  color: $espresso-text;
+}
