@@ -1,8 +1,14 @@
-import './App.scss'
+import { Outlet } from 'react-router';
+import './App.scss';
 
 function App() {
   return (
-    <span>Hello World!</span>
+    <div className='layout'>
+      <main className='layout__main'>
+        <span>Hello world!</span>
+        <Outlet />
+      </main>
+    </div>
   )
 }
 
