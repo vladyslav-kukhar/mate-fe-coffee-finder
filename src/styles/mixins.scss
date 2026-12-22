@@ -1,0 +1,159 @@
+@use "tokens" as *;
+
+// =====================================================================
+// Breakpoints
+// =====================================================================
+@mixin on-tablet {
+  @media (min-width: $bp-tablet) {
+    @content;
+  }
+}
+
+@mixin on-desktop {
+  @media (min-width: $bp-desktop) {
+    @content;
+  }
+}
+
+@mixin on-desktop-l {
+  @media (min-width: $bp-desktop-l) {
+    @content;
+  }
+}
+
+// =====================================================================
+// Layout
+// =====================================================================
+@mixin container {
+  width: 100%;
+  max-width: var(--container-width);
+  margin-inline: auto;
+  padding-inline: var(--space-16);
+
+  @include on-tablet {
+    padding-inline: var(--space-32);
+  }
+
+  @include on-desktop {
+    padding-inline: var(--space-40);
+  }
+
+  @include on-desktop-l {
+    padding-inline: var(--space-120);
+  }
+}
+
+// ----- Headings -----
+
+@mixin text-display {
+  font-family: var(--font-headings);
+  font-weight: 600;
+  font-size: 32px;
+  line-height: 106%;
+  letter-spacing: -0.01em;
+
+  @include on-desktop {
+    font-size: 68px;
+    line-height: 100%;
+    letter-spacing: -0.03em;
+  }
+}
+
+@mixin text-h1 {
+  font-family: var(--font-headings);
+  font-weight: 600;
+  font-size: 27px;
+  line-height: 115%;
+  letter-spacing: -0.01em;
+
+  @include on-desktop {
+    font-size: 46px;
+    line-height: 109%;
+    letter-spacing: -0.02em;
+  }
+}
+
+@mixin text-h2 {
+  font-family: var(--font-headings);
+  font-weight: 600;
+  font-size: 21px;
+  line-height: 124%;
+  letter-spacing: -0.01em;
+
+  @include on-desktop {
+    font-size: 32px;
+    line-height: 113%;
+  }
+}
+
+@mixin text-h3 {
+  font-family: var(--font-main);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 138%;
+}
+
+// ----- Body & UI -----
+
+@mixin text-lead {
+  font-family: var(--font-main);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 147%;
+
+  @include on-desktop {
+    font-size: 19px;
+  }
+}
+
+@mixin text-body {
+  font-family: var(--font-main);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 147%;
+}
+
+@mixin text-body-medium {
+  font-family: var(--font-main);
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 147%;
+}
+
+@mixin text-button {
+  font-family: var(--font-main);
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 133%;
+  letter-spacing: 0.01em;
+}
+
+@mixin text-caption {
+  font-family: var(--font-main);
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 138%;
+}
+
+@mixin text-caption-medium {
+  font-family: var(--font-main);
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 138%;
+}
+
+@mixin text-small {
+  font-family: var(--font-main);
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 133%;
+  letter-spacing: 0.01em;
+}
+
+@mixin text-small-bold {
+  font-family: var(--font-main);
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 133%;
+  letter-spacing: 0.02em;
+}
