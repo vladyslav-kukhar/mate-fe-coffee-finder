@@ -1,0 +1,150 @@
+@use '../../../../styles/mixins.scss' as *;
+@use '../../../../styles/tokens.scss' as *;
+
+.ticket {
+  display: flex;
+  justify-content: space-between;
+  background: var(--color-brand-strong);
+  border-radius: var(--radius-md);
+
+  @include on-desktop {
+    padding: 44px 0 44px 48px;
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+
+    padding: 18px;
+
+    @include on-desktop {
+      padding-right: 48px;
+      gap: var(--space-14);
+    }
+  }
+
+  &__counter {
+    @include text-small-bold;
+    color: var(--color-accent);
+
+    @include on-desktop {
+      display: none;
+    }
+  }
+
+  &__desktopCounter {
+    display: none;
+    @include text-small-bold;
+    color: var(--color-accent);
+
+    @include on-desktop {
+      display: block;
+    }
+  }
+
+  &__title {
+    @include text-h2;
+    color: var(--color-text-inverse);
+
+    @include on-desktop {
+      display: none;
+    }
+  }
+
+  &__desktopTitle {
+    display: none;
+
+    @include text-h1;
+    color: var(--color-text-inverse);
+
+    @include on-desktop {
+      display: block;
+    }
+  }
+
+  &__subtext {
+    @include text-caption;
+    color: var(--color-bg-alt);
+
+    @include on-desktop {
+      display: none;
+    }
+  }
+
+  &__desktopSubtext {
+    display: none;
+
+    @include text-body;
+    color: var(--color-bg-alt);
+
+    @include on-desktop {
+      display: block;
+    }
+  }
+
+  &__link {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-8);
+    padding: 18px;
+    border-left: 1px dashed var(--color-beige-40);
+
+    @include on-desktop {
+      display: none;
+    }
+  }
+
+  &__text {
+    @include text-small-bold;
+    color: var(--color-accent);
+  }
+
+  &__steps {
+    display: none;
+    flex-direction: column;
+    gap: var(--space-18);
+    // padding: 44px 48px 44px 40px;
+    padding-inline: 40px 48px;
+    border-left: 1px dashed var(--color-beige-40);
+
+    @include on-desktop {
+      display: flex;
+    }
+  }
+
+  &__step {
+    display: flex;
+    gap: var(--space-32);
+  }
+
+  &__num {
+    @include text-body;
+    color: var(--color-accent);
+  }
+
+  &__descr {
+    @include text-caption-medium;
+    color: var(--color-text-inverse);
+  }
+}
+
+.partnerLink {
+  display: flex;
+  gap: var(--space-6);
+  align-items: center;
+  width: fit-content;
+
+  @include on-desktop {
+    display: none;
+  }
+
+  &__text {
+    @include text-caption-medium;
+    color: var(--color-brand);
+
+    line-height: 1;
+  }
+}

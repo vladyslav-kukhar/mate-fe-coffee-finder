@@ -1,0 +1,129 @@
+@use '../../../styles/mixins.scss' as *;
+
+.button {
+  @include text-button;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+
+  box-sizing: border-box;
+  min-width: var(--touch-target-size);
+  min-height: var(--touch-target-size);
+  padding: 15px 24px;
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+
+  background: var(--bg);
+  color: var(--fg);
+  text-decoration: none;
+  cursor: pointer;
+
+  background: var(--bg);
+  color: var(--fg);
+  border-color: var(--border);
+
+  transition:
+    background-color 300ms ease,
+    color 300ms ease,
+    border-color 300ms ease;
+
+  &:hover:not(:disabled):not([aria-disabled="true"]) {
+    background: var(--hover-bg);
+    color: var(--hover-fg);
+    border-color: var(--hover-border);
+  }
+
+  &:active:not(:disabled):not([aria-disabled="true"]) {
+    background: var(--pressed-bg);
+    color: var(--pressed-fg);
+    border-color: var(--pressed-border);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  &:disabled,
+  &[aria-disabled="true"] {
+    background: var(--color-bg-alt);
+    color: var(--color-text-muted);
+    border-color: transparent;
+    cursor: not-allowed;
+  }
+}
+
+.primary {
+  --bg: var(--color-brand);
+  --fg: var(--color-text-inverse);
+  --border: var(--color-brand);
+
+  --hover-bg: var(--color-brand-strong);
+  --hover-fg: var(--color-text-inverse);
+  --hover-border: var(--color-brand-strong);
+
+  --pressed-bg: var(--color-brand-strong);
+  --pressed-fg: var(--color-text-inverse);
+  --pressed-border: var(--color-brand-strong);
+}
+
+.outline {
+  --bg: transparent;
+  --fg: var(--color-brand);
+  --border: var(--color-brand);
+
+  --hover-bg: var(--color-bg-alt);
+  --hover-fg: var(--color-brand);
+  --hover-border: var(--color-brand);
+
+  --pressed-bg: var(--color-bg-alt);
+  --pressed-fg: var(--color-brand-strong);
+  --pressed-border: var(--color-brand-strong);
+}
+
+.accent {
+  --bg: var(--color-accent);
+  --fg: var(--color-on-accent);
+  --border: var(--color-accent);
+
+  --hover-bg: var(--color-accent-dark);
+  --hover-fg: var(--color-on-accent);
+  --hover-border: var(--color-brand);
+
+  --pressed-bg: var(--color-brand-strong);
+  --pressed-fg: var(--color-text-inverse);
+  --pressed-border: var(--color-brand-strong);
+}
+
+.ghost {
+  --bg: transparent;
+  --fg: var(--color-brand);
+  --border: transparent;
+
+  --hover-bg: var(--color-bg-alt);
+  --hover-fg: var(--color-brand);
+  --hover-border: transparent;
+
+  --pressed-bg: var(--color-bg-alt);
+  --pressed-fg: var(--color-brand-strong);
+  --pressed-border: transparent;
+}
+
+.icon {
+  display: inline-flex;
+  flex-shrink: 0;
+
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}

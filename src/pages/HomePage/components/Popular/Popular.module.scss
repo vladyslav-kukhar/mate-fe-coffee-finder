@@ -1,0 +1,86 @@
+@use "../../../../styles/mixins.scss" as *;
+@use "../../../../styles/tokens.scss" as *;
+
+.popular {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-20);
+
+  @include on-desktop {
+    gap: var(--space-28);
+  }
+
+  &__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &__text {
+    @include text-small-bold;
+    color: var(--color-text-muted);
+
+    @include on-desktop {
+      @include text-h2;
+      color: var(--color-text);
+    }
+  }
+
+  &__link {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+
+    &_text {
+      @include text-caption-medium;
+      color: var(--color-brand);
+
+      @include on-desktop {
+        @include text-body-medium;
+      }
+    }
+
+    &_icon {
+      display: none;
+
+      @include on-desktop {
+        display: block;
+      }
+    }
+  }
+
+  &__mobile {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: var(--space-10);
+
+    @include on-desktop {
+      display: none;
+    }
+  }
+
+  &__desktop {
+    display: none;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-48);
+
+    width: 100%;
+
+    @include on-desktop {
+      display: grid;
+    }
+  }
+
+  &__featured {
+    min-width: 0;
+  }
+
+  &__galleryList {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-51);
+
+    min-width: 0;
+  }
+}
