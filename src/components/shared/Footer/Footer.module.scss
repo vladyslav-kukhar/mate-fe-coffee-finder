@@ -1,0 +1,109 @@
+@use "../../../styles/mixins.scss" as *;
+@use "../../../styles/tokens.scss" as *;
+
+.footer {
+  background: var(--color-brand-strong);
+
+  display: none;
+
+  @include on-desktop {
+    display: block;
+  }
+
+  &__content {
+    @include container;
+
+    padding-block: 56px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-32);
+  }
+
+  &__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &__brand {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-14);
+  }
+
+  &__logo {
+    display: flex;
+    gap: var(--space-8);
+
+    &_icon {
+      width: var(--icon-lg);
+      height: var(--icon-lg);
+    }
+
+    &_text {
+      @include text-logo;
+      color: var(--color-bg);
+    }
+  }
+
+  &__text {
+    @include text-body;
+    color: var(--color-bg);
+    max-width: 340px;
+  }
+
+  &__navGroups {
+    display: flex;
+    gap: var(--space-64);
+
+    @include on-desktop-l {
+      gap: var(--space-80);
+    }
+  }
+
+  &__nav {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+  }
+
+  &__navTitle {
+    @include text-h3;
+    color: var(--color-bg);
+  }
+
+  &__navList {
+    text-decoration: none;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+  }
+
+  &__navLink {
+    @include text-caption;
+    color: var(--color-bg);
+  }
+
+  &__bottom {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid var(--color-white-15);
+    padding: 24px 0 0;
+  }
+
+  &__copyright {
+    @include text-small;
+    color: var(--color-text-muted);
+  }
+
+  &__legalWrapper {
+    display: flex;
+    gap: var(--space-24);
+  }
+
+  &__legalLink {
+    @include text-small;
+    color: var(--color-text-muted);
+  }
+}

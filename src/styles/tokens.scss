@@ -1,5 +1,3 @@
-@use 'mixins' as *;
-
 // =====================================================================
 // Primitive tokens
 // =====================================================================
@@ -14,10 +12,11 @@ $espresso-muted: #645d57;
 $espresso-success: #3e7b4f;
 $espresso-error: #b3432f;
 $espresso-white: #fff;
+$caramel-dark: #d19243;
 
 // fonts
-$font-headings: "Fraunces", sans-serif;
-$font-main: "Bricolage Grotesque", sans-serif;
+$font-secondary: "Playfair Display", sans-serif;
+$font-main: "Onest", sans-serif;
 
 //brakepoints
 $bp-mobile: 360px;
@@ -35,42 +34,54 @@ $grid-col-lg: 12;
 // =====================================================================
 :root {
   // --- Backgrounds ---
-  --color-bg: #{$espresso-background};          // page background
-  --color-bg-alt: #{$espresso-beige};           // alternate sections, chips
-  --color-bg-elevated: #{$espresso-white};      // cards, modals, dropdowns
+  --color-bg: #{$espresso-background};
+  --color-bg-alt: #{$espresso-beige};
+  --color-bg-elevated: #{$espresso-white};
 
   // --- Text ---
   --color-text: #{$espresso-text};
-  --color-text-muted: #{$espresso-muted};       // secondary text
-  --color-text-inverse: #{$espresso-white};     // text on dark brand backgrounds
+  --color-text-muted: #{$espresso-muted};
+  --color-text-inverse: #{$espresso-white};
 
   // --- Brand / accent ---
-  --color-accent: #{$espresso-caramel};         // main accent (CTA, highlights)
-  --color-on-accent: #{$espresso-text};         // text/icons on accent (white on caramel has poor contrast)
-  --color-brand: #{$espresso-brown};            // secondary brand colour
-  --color-brand-strong: #{$espresso-espresso};  // dark brand: headers, hover/pressed states
+  --color-accent: #{$espresso-caramel};
+  --color-accent-dark: #{$caramel-dark};
+  --color-on-accent: #{$espresso-text};
+  --color-brand: #{$espresso-brown};
+  --color-brand-strong: #{$espresso-espresso};
 
   // --- Borders ---
   --color-border: #{$espresso-line};
+  --color-white-15: rgba(255, 255, 255, 0.15);
+  --color-beige-40: rgba(243, 237, 230, 0.4);
 
   // --- States ---
-  --color-success: #{$espresso-success};        // open now, QR active
-  --color-error: #{$espresso-error};            // errors, QR expired
+  --color-success: #{$espresso-success};
+  --color-error: #{$espresso-error};
 
   // --- Typography ---
-  --font-headings: #{$font-headings};
+  --font-secondary: #{$font-secondary};
   --font-main: #{$font-main};
 
   // --- Spacing scale ---
   --space-4: 4px;
+  --space-6: 6px;
   --space-8: 8px;
+  --space-10: 10px;
   --space-12: 12px;
+  --space-14: 14px;
   --space-16: 16px;
+  --space-18: 18px;
+  --space-20: 20px;
   --space-24: 24px;
+  --space-28: 28px;
   --space-32: 32px;
+  --space-36: 36px;
   --space-40: 40px;
   --space-48: 48px;
+  --space-51: 51px;
   --space-64: 64px;
+  --space-80: 80px;
   --space-120: 120px;
 
   // --- Border radius ---
@@ -94,10 +105,13 @@ $grid-col-lg: 12;
   // --- Layout ---
   --container-width: 1200px;
   --grid-gutter: 16px; // mobile
+
+  // --- Touch Target ---
+  --touch-target-size: 44px;
 }
 
 // Gutter: 16px on mobile, 24px on tablet and above
-@include on-tablet {
+@media (min-width: $bp-tablet) {
   :root {
     --grid-gutter: 24px;
   }

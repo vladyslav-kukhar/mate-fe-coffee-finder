@@ -1,0 +1,90 @@
+@use "../../../../styles/mixins.scss" as *;
+@use "../../../../styles/tokens.scss" as *;
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "eyebrow"
+    "title"
+    "image"
+    "search";
+  row-gap: var(--space-20);
+
+  @include on-desktop {
+    grid-template-columns: minmax(0, 1fr) 420px;
+    grid-template-rows: 1fr;
+    grid-template-areas:
+      ".       image"
+      "eyebrow image"
+      "title   image"
+      "search  image";
+    column-gap: var(--space-80);
+    row-gap: var(--space-28);
+    align-items: start;
+  }
+
+  &__eyebrow {
+    grid-area: eyebrow;
+
+    @include text-small-bold;
+    color: var(--color-text-muted);
+  }
+
+  &__wrapper {
+    grid-area: title;
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+
+    @include on-desktop {
+      gap: var(--space-28);
+    }
+  }
+
+  &__title {
+    @include text-display;
+    color: var(--color-text);
+  }
+
+  &__highlighted {
+    @include text-display;
+    font-family: var(--font-secondary);
+    font-style: italic;
+    color: var(--color-accent);
+  }
+
+  &__text {
+    @include text-lead;
+    color: var(--color-text-muted);
+  }
+
+  &__image {
+    grid-area: image;
+
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius-md);
+    object-fit: cover;
+
+    @include on-desktop {
+      aspect-ratio: 21 / 26;
+      margin-block: 0;
+    }
+  }
+
+  &__search {
+    grid-area: search;
+
+    display: flex;
+    gap: var(--space-12);
+  }
+
+  &__btn {
+    display: none;
+
+    @include on-desktop {
+      display: block;
+    }
+  }
+}

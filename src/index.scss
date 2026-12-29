@@ -10,8 +10,8 @@
 
 body {
   font-family: $font-main;
-  color: $espresso-text;
-  background: $espresso-background;
+  color: var(--color-text);
+  background: var(--color-bg);
 
   scroll-behavior: smooth;
 }

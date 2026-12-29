@@ -1,0 +1,82 @@
+@use "../../../styles/mixins.scss" as *;
+@use "../../../styles/tokens.scss" as *;
+
+.header {
+  @include container;
+
+  padding-block: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  @include on-desktop {
+    padding-block: 15px;
+  }
+
+  &__logo {
+    display: flex;
+    gap: var(--space-8);
+
+    &_icon {
+      width: var(--icon-lg);
+      height: var(--icon-lg);
+    }
+
+    &_text {
+      @include text-logo;
+      color: var(--color-brand);
+    }
+  }
+
+  &__list {
+    text-decoration: none;
+    list-style: none;
+    display: none;
+    align-items: center;
+    gap: var(--space-36);
+
+    @include on-desktop {
+      display: flex;
+    }
+  }
+
+  &__item {
+    display: flex;
+  }
+
+  &__link {
+    @include text-body-medium;
+
+    color: var(--color-text);
+    display: flex;
+    align-items: center;
+  }
+
+  &__desktop {
+    display: none;
+    gap: var(--space-20);
+
+    @include on-desktop {
+      display: flex;
+    }
+  }
+
+  &__mobile {
+    display: flex;
+    gap: var(--space-16);
+
+    &_fav {
+      display: flex;
+      align-items: center;
+    }
+
+    &_account {
+      display: flex;
+      align-items: center;
+    }
+
+    @include on-desktop {
+      display: none;
+    }
+  }
+}

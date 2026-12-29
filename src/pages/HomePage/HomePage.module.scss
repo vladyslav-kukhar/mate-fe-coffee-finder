@@ -1,0 +1,16 @@
+@use '../../styles/mixins.scss' as *;
+@use '../../styles/tokens.scss' as *;
+
+.homePage {
+  @include container;
+  padding-block: 8px 32px;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-20);
+
+  @include on-desktop {
+    gap: var(--space-64);
+    padding-block: 72px 64px;
+  }
+}

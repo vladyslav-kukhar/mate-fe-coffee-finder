@@ -1,0 +1,96 @@
+@use '../../../styles/mixins.scss' as *;
+@use '../../../styles/tokens.scss' as *;
+
+.tile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 69px;
+  padding: 18px 0;
+
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text);
+  text-decoration: none;
+
+  transition: border-color 300ms ease, color 300ms ease;
+
+  &:hover,
+  &.selected {
+    border-bottom-color: var(--color-brand);
+
+    .name,
+    .arrow {
+      color: var(--color-brand);
+    }
+  }
+
+  &:hover .arrow {
+    transform: translateX(4px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+  }
+}
+
+.main,
+.details {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.main {
+  min-width: 0;
+}
+
+.details {
+  flex-shrink: 0;
+}
+
+.pin {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  stroke-width: 1.5px;
+  stroke: var(--color-brand);
+}
+
+.name {
+  @include text-logo;
+  color: var(--color-text);
+  transition: color 300ms ease;
+}
+
+.count {
+  @include text-small;
+  font-weight: 400;
+  color: var(--color-muted);
+}
+
+.arrow {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  stroke-width: 1.5px;
+  color: var(--color-text-muted);
+
+  transition: transform 300ms ease, color 300ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile,
+  .name,
+  .arrow {
+    transition: none;
+  }
+
+  .tile:hover .arrow {
+    transform: none;
+  }
+}
